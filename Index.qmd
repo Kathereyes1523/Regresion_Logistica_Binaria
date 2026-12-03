@@ -26,7 +26,7 @@ format:
     link-external-newwindow: true
     code-overflow: scroll
     favicon: favicon.ico
-    css: estilos.css
+    
     
 editor: visual
 
@@ -88,7 +88,12 @@ En este módulo se desarrolla un ejemplo completo en R para estimar la probabili
 
 Responda:
 
-¿Por qué la regresión logística binaria es apropiada cuando la variable dependiente tiene dos categorías? ¿Qué diferencia existe entre probabilidad y momios (odds)? ¿Qué representa el logit? ¿Cómo se interpreta un OR mayor que 1? ¿Y uno menor que 1? ¿Por qué no es correcto interpretar un OR como un cambio directo en puntos porcentuales de probabilidad?
+1. ¿Por qué la regresión logística binaria es apropiada cuando la variable dependiente tiene dos categorías?
+2. ¿Qué diferencia existe entre probabilidad y momios (odds)? 
+3. ¿Qué representa el logit? 
+4. ¿Cómo se interpreta un OR mayor que 1? 
+5. ¿Y uno menor que 1? 
+6. ¿Por qué no es correcto interpretar un OR como un cambio directo en puntos porcentuales de probabilidad?
 
 # .¿Por qué la regresión logística binaria es apropiada cuando la variable dependiente tiene dos categorías?
 
