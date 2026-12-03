@@ -40,7 +40,7 @@ knitr:
     fig.height: 6
     out.width: "70%"
 ---
- 
+
 ```{r setup}
 options(
   knitr.table.format = "html",
@@ -85,7 +85,6 @@ packages <- c("tidyverse","kableExtra","readxl")
 ipak(packages)
 ```
 
-
 # .Introducción
 
 La regresión logística binaria es una técnica de aprendizaje supervisado utilizada cuando la variable que se desea explicar o predecir tiene dos categorías. En la Administración Pública puede aplicarse, por ejemplo, para estimar la probabilidad de que un trámite se retrase, que una solicitud requiera revisión adicional o que un ciudadano vuelva a presentar una petición.
@@ -98,12 +97,12 @@ En este módulo se desarrolla un ejemplo completo en R para estimar la probabili
 
 Responda:
 
-1. ¿Por qué la regresión logística binaria es apropiada cuando la variable dependiente tiene dos categorías?
-2. ¿Qué diferencia existe entre probabilidad y momios (odds)? 
-3. ¿Qué representa el logit? 
-4. ¿Cómo se interpreta un OR mayor que 1? 
-5. ¿Y uno menor que 1? 
-6. ¿Por qué no es correcto interpretar un OR como un cambio directo en puntos porcentuales de probabilidad?
+1.  ¿Por qué la regresión logística binaria es apropiada cuando la variable dependiente tiene dos categorías?
+2.  ¿Qué diferencia existe entre probabilidad y momios (odds)?
+3.  ¿Qué representa el logit?
+4.  ¿Cómo se interpreta un OR mayor que 1?
+5.  ¿Y uno menor que 1?
+6.  ¿Por qué no es correcto interpretar un OR como un cambio directo en puntos porcentuales de probabilidad?
 
 # .¿Por qué la regresión logística binaria es apropiada cuando la variable dependiente tiene dos categorías?
 
@@ -323,7 +322,6 @@ Por su parte, el Odds Ratio facilita interpretar la dirección y magnitud de la 
 
 En el contexto de la gestión administrativa, este modelo puede contribuir a identificar factores asociados con los retrasos en los trámites y aportar información para orientar decisiones sobre distribución de funcionarios, cargas laborales, digitalización y mejoramiento de procedimientos.
 
-
 # .Actividad 2. Interpretación de resultados
 
 Ejecute el modelo y responda con base en la tabla de coeficientes y de OR:
@@ -361,9 +359,7 @@ print(positivos)
 
 De acuerdo con la estructura del modelo de regresión logística binaria que estamos desarrollando, las variables que presentan coeficientes negativos son:
 
-**1. Funcionarios:** indica que, a medida que aumenta la cantidad de funcionarios disponibles, disminuyen los momios de que los trámites administrativos presenten retrasos. Esto puede estar relacionado con una mayor capacidad operativa para atender los procedimientos.
-**2. Digitalización:** significa que, cuando aumenta el nivel de digitalización, disminuyen los momios de presentar retrasos. Esto sugiere que la incorporación de herramientas tecnológicas puede contribuir a agilizar los procedimientos administrativos.
-**Conclusión:** las variables funcionarios y digitalización presentan una relación negativa con los retrasos administrativos. Esto significa que sus incrementos se asocian con una reducción de los momios de presentar demoras, manteniendo constantes las demás variables.
+**1. Funcionarios:** indica que, a medida que aumenta la cantidad de funcionarios disponibles, disminuyen los momios de que los trámites administrativos presenten retrasos. Esto puede estar relacionado con una mayor capacidad operativa para atender los procedimientos. **2. Digitalización:** significa que, cuando aumenta el nivel de digitalización, disminuyen los momios de presentar retrasos. Esto sugiere que la incorporación de herramientas tecnológicas puede contribuir a agilizar los procedimientos administrativos. **Conclusión:** las variables funcionarios y digitalización presentan una relación negativa con los retrasos administrativos. Esto significa que sus incrementos se asocian con una reducción de los momios de presentar demoras, manteniendo constantes las demás variables.
 
 ```{r}
 # Extraer los coeficientes del modelo
@@ -418,9 +414,7 @@ knitr::kable(
 
 Para determinar qué variables presentan evidencia estadística al nivel del 5 %, debemos revisar el valor p (p-value) de cada coeficiente obtenido en el modelo de regresión logística.
 
-**El criterio de evaluación es:** 
-- Valor p menor que 0,05: existe evidencia estadística para rechazar la hipótesis nula de que el coeficiente es igual a cero. 
-- Valor p mayor o igual que 0,05: no existe evidencia estadística suficiente para rechazar la hipótesis nula. Esto permite identificar cuáles variables tienen una asociación estadísticamente significativa con la presencia de retrasos administrativos.
+**El criterio de evaluación es:** - Valor p menor que 0,05: existe evidencia estadística para rechazar la hipótesis nula de que el coeficiente es igual a cero. - Valor p mayor o igual que 0,05: no existe evidencia estadística suficiente para rechazar la hipótesis nula. Esto permite identificar cuáles variables tienen una asociación estadísticamente significativa con la presencia de retrasos administrativos.
 
 ```{r}
 # Obtener resumen del modelo
@@ -456,7 +450,7 @@ En nuestro ejercicio, el coeficiente utilizado para generar los datos simulados 
 
 $$
 OR = e^{1.00} = 2.718
-$$ 
+$$
 
 **Interpretación:**
 
@@ -488,7 +482,7 @@ En nuestro ejercicio, el coeficiente utilizado para generar los datos simulados 
 
 $$
 OR = e^{-0.018} = 0.9822
-$$ 
+$$
 
 **Interpretación:**
 
@@ -521,11 +515,7 @@ En nuestro ejercicio se analiza cómo variables como la complejidad del trámite
 
 Por ejemplo, los resultados pueden indicar que una mayor carga laboral está asociada con mayores momios de retraso, mientras que un mayor nivel de digitalización está asociado con menores momios. Sin embargo, esto no demuestra que dichos factores sean las causas directas de las demoras.
 
-Para establecer una relación causal sería necesario contar con: 
-- Información real: utilizar datos históricos y verificables de los trámites administrativos. 
-- Control de variables: considerar otros factores que puedan influir en los retrasos. 
-- Diseño de investigación: establecer una metodología que permita identificar relaciones de causa y efecto. 
-- Evidencia adicional: comprobar que los cambios en las variables explicativas preceden y producen cambios en los retrasos.
+Para establecer una relación causal sería necesario contar con: - Información real: utilizar datos históricos y verificables de los trámites administrativos. - Control de variables: considerar otros factores que puedan influir en los retrasos. - Diseño de investigación: establecer una metodología que permita identificar relaciones de causa y efecto. - Evidencia adicional: comprobar que los cambios en las variables explicativas preceden y producen cambios en los retrasos.
 
 ```{r}
 # Resumen del modelo logístico
@@ -569,7 +559,7 @@ Partimos de dos objetos que ya tenemos:
 
 - *prob_prueba*: probabilidades estimadas por el modelo para los datos de prueba.
 
-- *prueba$retraso*: valores reales observados (0 = sin retraso y 1 = con retraso).
+- *prueba\$retraso*: valores reales observados (0 = sin retraso y 1 = con retraso).
 
 ## .Pregunta 1. ¿Qué ocurre con la sensibilidad al disminuir el umbral?
 
@@ -664,7 +654,7 @@ La sensibilidad se calcula así:
 
 $$
 \text{Sensibilidad} = \frac{VP}{VP + FN}
-$$ 
+$$
 
 **Donde:**
 
