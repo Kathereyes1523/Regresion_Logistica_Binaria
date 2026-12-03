@@ -11,6 +11,7 @@ title-block-banner: "#98b6ed"
 
 format:
   html:
+    embed-resources: true
     page-layout: full
     fontsize: 14pt
     toc: true
@@ -39,6 +40,13 @@ knitr:
     fig.height: 6
     out.width: "70%"
 ---
+ 
+```{r setup}
+options(
+  knitr.table.format = "html",
+  scipen = 999
+)
+```
 
 ```{=html}
 <div style="position:absolute; top:10px; right:10px;">
@@ -55,6 +63,8 @@ body{
 }
 </style>
 ```
+
+# . cargar paquetes
 
 ```{r}
 ipak <- function(pkg){
@@ -73,8 +83,8 @@ ipak <- function(pkg){
 packages <- c("tidyverse","kableExtra","readxl")
 
 ipak(packages)
-
 ```
+
 
 # .Introducción
 
